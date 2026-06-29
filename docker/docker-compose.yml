@@ -312,7 +312,7 @@ services:
       AWS_REGION: us-east-1
       TZ: "Asia/Ho_Chi_Minh"
     ports:
-      - "9090:9090"
+      - "9090:8080"
       - "7077:7077"
     volumes:
       - ..:/opt/project
@@ -323,7 +323,7 @@ services:
       iceberg-rest:
         condition: service_healthy
     healthcheck:
-      test: ["CMD-SHELL", "curl -sf http://localhost:9090/ || exit 1"]
+      test: ["CMD-SHELL", "curl -sf http://localhost:8080/ || exit 1"]
       interval: 15s
       timeout: 10s
       retries: 5

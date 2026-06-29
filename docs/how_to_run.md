@@ -20,17 +20,17 @@
 Quá trình này:
 1. Build `lakehouse-spark:3.5.0` (Spark 3.5 + Iceberg 1.4.3 + Oracle/PG JDBC jars)
 ```bash
-docker compose -f docker/docker-compose.yml build spark-master
+docker compose -f docker/docker-compose.yml --env-file .env build spark-master
 ```
 
 2. Build `lakehouse-airflow:2.10.0` (multi-stage: copy Spark jars → Airflow 2.10)
 ```bash
-docker compose -f docker/docker-compose.yml build airflow-webserver
+docker compose -f docker/docker-compose.yml --env-file .env build airflow-webserver
 ```
 
 3. Build `lakehouse-jupyter:3.5.0-jlab4.3.8` (JupyterLab + PySpark kernel)
 ```bash
-docker compose -f docker/docker-compose.yml build jupyter
+docker compose -f docker/docker-compose.yml --env-file .env build jupyter
 ```
 
 **Thời gian**: ~5–10 phút lần đầu (tải images + compile). Các lần sau dùng layer cache.
@@ -40,7 +40,7 @@ docker compose -f docker/docker-compose.yml build jupyter
 ## Bước 2: Khởi động Stack
 
 ```bash
-docker compose -f docker/docker-compose.yml up -d
+docker compose -f docker/docker-compose.yml --env-file .env up -d
 ```
 
 Kiểm tra các service đã sẵn sàng:
